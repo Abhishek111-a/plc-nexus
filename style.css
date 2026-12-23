@@ -825,3 +825,102 @@ nav ul li a:hover {
     line-height: 1.6;
 }
 
+/* =================================
+   PLC QUIZ - LEVEL WISE CSS FIX
+================================= */
+
+.quiz-section {
+    padding: 80px 7%;
+    background: #07111f;
+    text-align: center;
+}
+
+.quiz-section .quiz-box {
+    max-width: 1000px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 35px 50px;
+    background: #101e30;
+    border: 1px solid #1c3d59;
+    border-radius: 16px;
+    text-align: left;
+}
+
+.quiz-box [id$="-question-number"] {
+    color: #00aaff;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.quiz-box [id$="-progress-bar"] {
+    height: 100%;
+    background: #00aaff;
+    transition: width 0.3s ease;
+}
+
+.quiz-box [id$="-question"] {
+    color: white;
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 30px 0;
+}
+
+.quiz-box .quiz-options {
+    display: grid;
+    gap: 15px;
+}
+
+.quiz-box .quiz-option {
+    width: 100%;
+    padding: 17px 22px;
+    background: #07111f;
+    border: 1px solid #294057;
+    border-radius: 8px;
+    color: white;
+    text-align: left;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.quiz-box .quiz-option:hover:not(:disabled) {
+    background: #142b43;
+    border-color: #00aaff;
+}
+
+.quiz-box .quiz-option.correct {
+    background: #14532d;
+    border-color: #22c55e;
+}
+
+.quiz-box .quiz-option.wrong {
+    background: #7f1d1d;
+    border-color: #ef4444;
+}
+
+.quiz-box [id$="-next-btn"],
+.quiz-box [id$="-restart-btn"],
+.quiz-box [id^="unlock-level"] {
+    padding: 13px 25px;
+    background: #00aaff;
+    color: #07111f;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.quiz-box [hidden] {
+    display: none !important;
+}
+
+@media(max-width: 768px) {
+    .quiz-section {
+        padding: 50px 15px;
+    }
+
+    .quiz-section .quiz-box {
+        padding: 22px 18px;
+    }
+}
+
