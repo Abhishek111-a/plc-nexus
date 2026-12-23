@@ -359,6 +359,7 @@
             let current = 0;
             let score = 0;
             let answered = false;
+            let displayedOptions = [];
 
             const el = (suffix) => document.getElementById(config.prefix + suffix);
             const questionNumber = el("-question-number");
@@ -372,6 +373,19 @@
             function loadQuestion() {
                 answered = false;
                 const item = config.questions[current];
+
+                // Shuffle the options while keeping track of the correct answer.
+                displayedOptions = item.options.map((text, originalIndex) => ({
+                    text,
+                    isCorrect: originalIndex === item.answer
+                }));
+
+                for (let i = displayedOptions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [displayedOptions[i], displayedOptions[j]] =
+                        [displayedOptions[j], displayedOptions[i]];
+                }
+
                 questionNumber.hidden = false;
                 questionText.hidden = false;
                 optionsBox.hidden = false;
@@ -385,11 +399,11 @@
                 progress.style.width = `${((current + 1) / config.questions.length) * 100}%`;
                 optionsBox.innerHTML = "";
 
-                item.options.forEach((choice, index) => {
+                displayedOptions.forEach((choice, index) => {
                     const button = document.createElement("button");
                     button.type = "button";
                     button.className = "quiz-option";
-                    button.textContent = choice;
+                    button.textContent = choice.text;
                     button.addEventListener("click", () => chooseAnswer(index, button));
                     optionsBox.appendChild(button);
                 });
@@ -402,7 +416,7 @@
                 if (answered) return;
                 answered = true;
 
-                const correct = config.questions[current].answer;
+                const correct = displayedOptions.findIndex(choice => choice.isCorrect);
                 optionsBox.querySelectorAll(".quiz-option").forEach((button, index) => {
                     button.disabled = true;
                     if (index === correct) button.classList.add("correct");
@@ -413,7 +427,7 @@
                     feedback.textContent = "Correct answer! Well done.";
                 } else {
                     selectedButton.classList.add("wrong");
-                    feedback.textContent = `Incorrect. Correct answer: ${config.questions[current].options[correct]}`;
+                    feedback.textContent = `Incorrect. Correct answer: ${displayedOptions[correct].text}`;
                 }
                 nextButton.disabled = false;
             }
