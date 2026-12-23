@@ -609,3 +609,219 @@ nav ul li a:hover {
     transform: translateY(-5px) scale(1.1);
     background: #004182;
 }
+
+/* =================================
+   PLC KNOWLEDGE QUIZ
+================================= */
+
+.quiz-section {
+    padding: 80px 7%;
+    background: #07111f;
+    text-align: center;
+}
+
+.quiz-section h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.quiz-section h2 span {
+    color: #00aaff;
+}
+
+.quiz-intro {
+    color: #b8c7d9;
+    margin-bottom: 40px;
+}
+
+.quiz-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    background: #101e30;
+    border: 1px solid #1c3d59;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.quiz-box > h3:first-child {
+    color: #00aaff;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#question-number {
+    color: #00aaff;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.quiz-progress {
+    width: 100%;
+    height: 8px;
+    background: #294057;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+#progress-bar {
+    width: 10%;
+    height: 100%;
+    background: #00aaff;
+    transition: width 0.3s ease;
+}
+
+#question {
+    font-size: 21px;
+    color: white;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 15px;
+}
+
+.quiz-option {
+    width: 100%;
+    padding: 15px;
+    background: #07111f;
+    border: 1px solid #294057;
+    border-radius: 7px;
+    color: white;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: #00aaff;
+    background: #142b43;
+}
+
+.quiz-option.correct {
+    background: #14532d;
+    border-color: #22c55e;
+}
+
+.quiz-option.wrong {
+    background: #7f1d1d;
+    border-color: #ef4444;
+}
+
+.quiz-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+#feedback {
+    margin: 22px 0;
+    font-weight: bold;
+    color: #00aaff;
+    line-height: 1.5;
+}
+
+#next-btn,
+#restart-btn {
+    padding: 13px 25px;
+    background: #00aaff;
+    color: #07111f;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#next-btn:hover:not(:disabled),
+#restart-btn:hover {
+    background: white;
+}
+
+#next-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#result {
+    text-align: center;
+    padding: 20px 0;
+}
+
+#result h2 {
+    color: #00aaff;
+    margin-bottom: 20px;
+}
+
+#result h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+#result p {
+    color: #b8c7d9;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* Quiz Mobile Responsive */
+
+@media screen and (max-width: 768px) {
+
+    .quiz-section {
+        padding: 55px 20px;
+    }
+
+    .quiz-section h2 {
+        font-size: 30px;
+    }
+
+    .quiz-box {
+        padding: 22px 18px;
+    }
+
+    #question {
+        font-size: 18px;
+    }
+
+    .quiz-option {
+        font-size: 14px;
+    }
+
+}
+
+/* Fix Quiz Result Display */
+
+.quiz-box [hidden] {
+    display: none !important;
+}
+
+/* Professional Quiz Result */
+
+#percentage {
+    color: #00aaff;
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+#pass-status {
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+#answer-summary {
+    color: #b8c7d9;
+    margin: 20px 0;
+}
+
+#level-unlock {
+    color: #22c55e;
+    font-weight: bold;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
