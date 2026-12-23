@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,6 +9,20 @@
     <title>PLC Nexus | Industrial Automation</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        [hidden] { display: none !important; }
+        .quiz-question { margin: 24px 0; line-height: 1.5; }
+        .quiz-feedback { min-height: 24px; margin: 20px 0; }
+        .quiz-level { margin-top: 28px; }
+        #unlock-level2-btn { margin: 12px 8px 0; }
+        #l1-restart-btn, #l2-restart-btn { margin: 12px 8px 0; }
+        @media (max-width: 600px) {
+            .quiz-box { padding: 22px 16px; }
+            .quiz-question { font-size: 19px; }
+        }
+    </style>
+
 </head>
 
 <body>
@@ -22,6 +37,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#tutorials">Tutorials</a></li>
+                <li><a href="#quiz">PLC Quiz</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -30,13 +46,9 @@
     <!-- Creator Section -->
     <section class="creator-section">
         <h1>Welcome to PLC NEXUS</h1>
-
         <h2>Created by Abhishek Yadav</h2>
-
         <p>Electrical Engineer | Industrial Automation</p>
-
         <p>PLC Programming | HMI Designing | Automation Projects</p>
-
         <p class="creator-tagline">
             Learning, Designing & Exploring Industrial Automation.
         </p>
@@ -44,18 +56,13 @@
 
     <!-- Home Section -->
     <section class="home" id="home">
-
         <h1>Welcome to <span>PLC NEXUS</span></h1>
-
         <h2>Industrial Automation & Control Systems</h2>
-
         <p>
             Explore PLC Programming, HMI Designing,
             SCADA Systems and Industrial Automation Projects.
         </p>
-
         <a href="#projects" class="btn">Explore Projects</a>
-
     </section>
 
     <!-- About Section -->
@@ -74,7 +81,6 @@
             through practical projects and tutorials.
         </p>
 
-        <!-- My Profile, Experience and Skills -->
         <div class="about-boxes">
 
             <div class="about-box">
@@ -100,16 +106,14 @@
                 <h3>My Technical Skills</h3>
                 <p>
                     Mitsubishi GX Works3, GT Designer,
-                    PLC Ladder Logic, B&R, omron, fuji,
+                    PLC Ladder Logic, B&R, Omron, Fuji,
                     Kinco, SCADA, Control System, VFD,
-                    Structured Textand Industrial HMI
-                    Designing.
+                    Structured Text and Industrial HMI Designing.
                 </p>
             </div>
 
         </div>
 
-        <!-- Existing About Boxes -->
         <div class="about-boxes">
 
             <div class="about-box">
@@ -143,15 +147,9 @@
         <div class="project-container">
 
             <a href="bottle-counting.html" class="project-card project-link">
-
                 <h3>Bottle Counting System</h3>
-
-                <p>
-                    PLC Ladder Logic based automatic bottle counting conveyor.
-                </p>
-
+                <p>PLC Ladder Logic based automatic bottle counting conveyor.</p>
                 <span>View Project →</span>
-
             </a>
 
             <div class="project-card">
@@ -212,6 +210,56 @@
 
     </section>
 
+    <!-- PLC Knowledge Quiz: Level 1 and Level 2 -->
+    <section class="quiz-section" id="quiz">
+        <h2>PLC Knowledge <span>Quiz</span></h2>
+        <p class="quiz-intro">Test your Industrial Automation knowledge.</p>
+
+        <!-- LEVEL 1 -->
+        <div class="quiz-box" id="level1-box">
+            <h3>Level 1 – PLC Basics</h3>
+            <p id="l1-question-number">Question 1 of 10</p>
+            <div class="quiz-progress"><div id="l1-progress-bar"></div></div>
+            <h3 id="l1-question" class="quiz-question"></h3>
+            <div id="l1-options" class="quiz-options"></div>
+            <p id="l1-feedback" class="quiz-feedback" aria-live="polite"></p>
+            <button id="l1-next-btn" type="button" disabled>Next Question</button>
+
+            <div id="l1-result" hidden>
+                <h2>Level 1 Completed!</h2>
+                <h3 id="l1-score"></h3>
+                <h2 id="l1-percentage"></h2>
+                <h3 id="l1-status"></h3>
+                <p id="l1-result-message"></p>
+                <p id="l1-answer-summary"></p>
+                <p id="l1-unlock-message"></p>
+                <button id="l1-restart-btn" type="button">Restart Level 1</button>
+                <button id="unlock-level2-btn" type="button" hidden>Start Level 2 – Ladder Logic</button>
+            </div>
+        </div>
+
+        <!-- LEVEL 2: hidden until Level 1 score is at least 7/10 -->
+        <div class="quiz-box quiz-level" id="level2-box" hidden>
+            <h3>Level 2 – Ladder Logic</h3>
+            <p id="l2-question-number">Question 1 of 10</p>
+            <div class="quiz-progress"><div id="l2-progress-bar"></div></div>
+            <h3 id="l2-question" class="quiz-question"></h3>
+            <div id="l2-options" class="quiz-options"></div>
+            <p id="l2-feedback" class="quiz-feedback" aria-live="polite"></p>
+            <button id="l2-next-btn" type="button" disabled>Next Question</button>
+
+            <div id="l2-result" hidden>
+                <h2>Level 2 Completed!</h2>
+                <h3 id="l2-score"></h3>
+                <h2 id="l2-percentage"></h2>
+                <h3 id="l2-status"></h3>
+                <p id="l2-result-message"></p>
+                <p id="l2-answer-summary"></p>
+                <button id="l2-restart-btn" type="button">Try Level 2 Again</button>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Section -->
     <section class="contact" id="contact">
 
@@ -252,31 +300,24 @@
         <p>Connecting Logic with Automation.</p>
 
         <div class="footer-links">
-
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#tutorials">Tutorials</a>
+            <a href="#quiz">PLC Quiz</a>
             <a href="#contact">Contact</a>
-
         </div>
 
-        
-<!-- Social Media Section -->
-<div class="social-links">
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/abhishek-yadav-ay10/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit my LinkedIn profile">
 
-    <a href="https://www.linkedin.com/in/abhishek-yadav-ay10/"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Visit my LinkedIn profile">
-
-        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg"
-             alt="LinkedIn">
-
-    </a>
-
-</div>
-
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg"
+                    alt="LinkedIn">
+            </a>
+        </div>
 
         <hr>
 
@@ -285,6 +326,178 @@
         </p>
 
     </footer>
+
+    <!-- PLC Quiz JavaScript -->
+    <script>
+        const level1Questions = [
+            { question: "What is the full form of PLC?", options: ["Programmable Logic Controller", "Power Line Control", "Program Level Computer", "Process Logic Circuit"], answer: 0 },
+            { question: "Which is a common PLC programming language?", options: ["HTML", "Ladder Logic", "CSS", "Photoshop"], answer: 1 },
+            { question: "What is generally called the brain of a PLC?", options: ["Power supply", "Input module", "CPU", "Output module"], answer: 2 },
+            { question: "Which device detects the presence of an object?", options: ["Sensor", "Motor", "Contactor", "Fuse"], answer: 0 },
+            { question: "What is the function of a PLC timer?", options: ["Measure voltage", "Create a time delay", "Increase motor speed", "Measure current"], answer: 1 },
+            { question: "Which PLC instruction is used to count events?", options: ["Timer", "Counter", "Compare only", "MOV only"], answer: 1 },
+            { question: "What does NO mean for an electrical contact?", options: ["Normally Open", "Normally Off", "New Output", "Negative Output"], answer: 0 },
+            { question: "Which device is commonly used to control AC motor speed?", options: ["MCB", "VFD", "Fuse", "Push button"], answer: 1 },
+            { question: "What does HMI stand for?", options: ["Human Machine Interface", "High Motor Input", "Human Motor Installation", "High Machine Indicator"], answer: 0 },
+            { question: "What does a PLC output module control?", options: ["Only sensors", "Devices such as motors and lamps", "Only programming software", "Only the power supply"], answer: 1 }
+        ];
+
+        const level2Questions = [
+            { question: "In a standard ladder diagram, what does a normally open (NO) instruction do when its input bit is OFF?", options: ["It is logically true", "It is logically false", "It resets the PLC", "It starts a timer"], answer: 1 },
+            { question: "In a standard ladder diagram, what does a normally closed (NC) instruction do when its input bit is OFF?", options: ["It is logically true", "It is logically false", "It increments a counter", "It sets an output"], answer: 0 },
+            { question: "What does a TON timer do?", options: ["Turns its output on after the preset time while enabled", "Turns its output off after the preset time", "Counts rising edges", "Stores a data register"], answer: 0 },
+            { question: "For a non-retentive TON timer, what normally happens when its enable condition turns OFF?", options: ["Elapsed time resets", "Elapsed time keeps increasing", "Preset doubles", "PLC goes to STOP"], answer: 0 },
+            { question: "What is the main function of a CTU instruction?", options: ["Count upward events", "Count down only", "Measure elapsed time", "Compare two analog values"], answer: 0 },
+            { question: "A CTU counter has PV = 10. When does its done/output bit normally turn ON?", options: ["When count reaches the preset value", "At count zero only", "After 10 seconds", "Whenever PLC starts"], answer: 0 },
+            { question: "What is the purpose of a SET instruction?", options: ["Turn a bit ON and keep it ON until reset or changed", "Turn a bit OFF for one scan", "Clear all PLC memory", "Pause the scan cycle"], answer: 0 },
+            { question: "What is the purpose of a RESET instruction for a latched bit?", options: ["Turn the bit OFF", "Increase the bit value", "Start a timer", "Copy an input to an output"], answer: 0 },
+            { question: "Why is a rising-edge instruction used with a push button or sensor?", options: ["To create a one-scan pulse when the signal changes OFF to ON", "To keep an output ON forever", "To delay the input by 10 seconds", "To invert the power supply"], answer: 0 },
+            { question: "A conveyor must stop after counting 10 bottles. Which combination is a suitable basic approach?", options: ["Sensor pulse + counter preset 10 + counter done condition to stop", "Timer only with no sensor", "Output lamp only", "NC contact across the motor supply"], answer: 0 }
+        ];
+
+        function createQuiz(config) {
+            let current = 0;
+            let score = 0;
+            let answered = false;
+
+            const el = (suffix) => document.getElementById(config.prefix + suffix);
+            const questionNumber = el("-question-number");
+            const questionText = el("-question");
+            const optionsBox = el("-options");
+            const feedback = el("-feedback");
+            const nextButton = el("-next-btn");
+            const progress = el("-progress-bar");
+            const resultBox = el("-result");
+
+            function loadQuestion() {
+                answered = false;
+                const item = config.questions[current];
+                questionNumber.hidden = false;
+                questionText.hidden = false;
+                optionsBox.hidden = false;
+                feedback.hidden = false;
+                nextButton.hidden = false;
+                resultBox.hidden = true;
+
+                questionNumber.textContent = `Question ${current + 1} of ${config.questions.length}`;
+                questionText.textContent = item.question;
+                feedback.textContent = "";
+                progress.style.width = `${((current + 1) / config.questions.length) * 100}%`;
+                optionsBox.innerHTML = "";
+
+                item.options.forEach((choice, index) => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "quiz-option";
+                    button.textContent = choice;
+                    button.addEventListener("click", () => chooseAnswer(index, button));
+                    optionsBox.appendChild(button);
+                });
+
+                nextButton.disabled = true;
+                nextButton.textContent = current === config.questions.length - 1 ? "Show Result" : "Next Question";
+            }
+
+            function chooseAnswer(selected, selectedButton) {
+                if (answered) return;
+                answered = true;
+
+                const correct = config.questions[current].answer;
+                optionsBox.querySelectorAll(".quiz-option").forEach((button, index) => {
+                    button.disabled = true;
+                    if (index === correct) button.classList.add("correct");
+                });
+
+                if (selected === correct) {
+                    score++;
+                    feedback.textContent = "Correct answer! Well done.";
+                } else {
+                    selectedButton.classList.add("wrong");
+                    feedback.textContent = `Incorrect. Correct answer: ${config.questions[current].options[correct]}`;
+                }
+                nextButton.disabled = false;
+            }
+
+            function showResult() {
+                questionNumber.hidden = true;
+                questionText.hidden = true;
+                optionsBox.hidden = true;
+                feedback.hidden = true;
+                nextButton.hidden = true;
+                resultBox.hidden = false;
+                progress.style.width = "100%";
+
+                const percentage = Math.round((score / config.questions.length) * 100);
+                const wrong = config.questions.length - score;
+
+                el("-score").textContent = `Your Score: ${score} / ${config.questions.length}`;
+                el("-percentage").textContent = `Percentage: ${percentage}%`;
+                el("-status").textContent = score >= 7 ? "PASS" : "KEEP PRACTICING";
+                el("-status").style.color = score >= 7 ? "#22c55e" : "#f59e0b";
+                el("-result-message").textContent =
+                    score >= 9 ? "Excellent work! Your PLC knowledge is strong."
+                    : score >= 7 ? "Good job! You passed this level."
+                    : score >= 5 ? "Good effort. Revise the topics and try again."
+                    : "Keep learning and practicing. You can try again.";
+
+                el("-answer-summary").textContent = `Correct Answers: ${score} | Wrong Answers: ${wrong}`;
+
+                if (config.onComplete) config.onComplete(score);
+            }
+
+            nextButton.addEventListener("click", () => {
+                if (!answered) return;
+                if (current < config.questions.length - 1) {
+                    current++;
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            });
+
+            document.getElementById(config.prefix + "-restart-btn").addEventListener("click", () => {
+                current = 0;
+                score = 0;
+                loadQuestion();
+            });
+
+            loadQuestion();
+        }
+
+        const level2Box = document.getElementById("level2-box");
+        const unlockLevel2Button = document.getElementById("unlock-level2-btn");
+
+        createQuiz({
+            prefix: "l1",
+            questions: level1Questions,
+            onComplete: (score) => {
+                const unlockMessage = document.getElementById("l1-unlock-message");
+                if (score >= 7) {
+                    unlockMessage.textContent = "Congratulations! Level 2 is unlocked below.";
+                    unlockMessage.style.color = "#22c55e";
+                    unlockLevel2Button.hidden = false;
+                } else {
+                    unlockMessage.textContent = "Score at least 7/10 to unlock Level 2. You can restart Level 1 and try again.";
+                    unlockMessage.style.color = "#f59e0b";
+                    unlockLevel2Button.hidden = true;
+                }
+            }
+        });
+
+        createQuiz({
+            prefix: "l2",
+            questions: level2Questions
+        });
+
+        // Keep Level 2 hidden until Level 1 is passed.
+        level2Box.hidden = true;
+
+        unlockLevel2Button.addEventListener("click", () => {
+            level2Box.hidden = false;
+            level2Box.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    </script>
+
 
 </body>
 </html>
